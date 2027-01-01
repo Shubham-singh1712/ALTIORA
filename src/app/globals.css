@@ -1,168 +1,88 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
 /* =====================================================
-   ALTIORA — Design System
+   ALTIORA V2 — Global Styles & Design Tokens
    ===================================================== */
 
 @theme inline {
-  /* ── Brand Colors ── */
-  --color-gold: #D4AF37;
-  --color-gold-light: #F5E17A;
-  --color-gold-dark: #A8882B;
+  --color-obsidian: #080808;
+  --color-gold: #C5A66A;
+  --color-ivory: #F1EEE8;
+  --color-graphite: #222222;
 
-  --color-surface: #101010;
-  --color-surface-alt: #080808;
-  --color-border: rgba(255, 255, 255, 0.08);
-
-  --color-background: #050505;
-  --color-foreground: #ffffff;
-
-  /* ── Typography ── */
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-playfair);
-
-  /* ── Spacing ── */
-  --spacing-section: 8rem;
-
-  /* ── Border Radius ── */
-  --radius-card: 1rem;
-  --radius-btn: 9999px;
-
-  /* ── Animation Easing ── */
-  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: var(--font-space-grotesk);
+  --font-editorial: var(--font-instrument-serif);
 }
 
-/* ── Base Reset & Global Styles ── */
+.surface-obsidian-lit {
+  background-color: #080808;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 78% 18%, rgba(197, 166, 106, 0.085), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 15% 85%, rgba(241, 238, 232, 0.03), transparent 70%),
+    url('/images/textures/obsidian-stone-grain.webp');
+  background-size: auto, auto, 512px 512px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+
+.surface-graphite-atelier {
+  background-color: #11100e;
+  background-image:
+    radial-gradient(ellipse 65% 50% at 24% 20%, rgba(197, 166, 106, 0.07), transparent 65%),
+    url('/images/textures/obsidian-stone-grain.webp');
+  background-size: auto, 512px 512px;
+  background-repeat: no-repeat, repeat;
+}
+
+.surface-ivory-editorial {
+  background-color: #f1eee8;
+  background-image:
+    radial-gradient(ellipse 75% 60% at 85% 15%, rgba(197, 166, 106, 0.11), transparent 62%),
+    url('/images/textures/ivory-paper-grain.webp');
+  background-size: auto, 512px 512px;
+  background-repeat: no-repeat, repeat;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: #050505;
-  color: #ffffff;
+  background-color: #080808;
+  color: #F1EEE8;
   font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-/* ── Selection ── */
 ::selection {
-  background-color: rgba(212, 175, 55, 0.25);
-  color: #ffffff;
+  background-color: rgba(197, 166, 106, 0.28);
+  color: #F1EEE8;
 }
 
-/* ── Scrollbar ── */
 ::-webkit-scrollbar {
   width: 4px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: #080808;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.3);
+  background: rgba(197, 166, 106, 0.35);
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.6);
+  background: rgba(197, 166, 106, 0.65);
 }
 
-/* ── Glass Card Utility ── */
-.glass-card {
-  background: rgba(16, 16, 16, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1rem;
-}
-
-.glass-card-hover {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
-}
-.glass-card-hover:hover {
-  border-color: rgba(212, 175, 55, 0.3);
-  box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.07);
-}
-
-/* ── Gold Text Gradient ── */
-.text-gold-gradient {
-  background: linear-gradient(135deg, #D4AF37 0%, #F5E17A 50%, #D4AF37 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ── Animated Background Grid ── */
-.bg-grid-pattern {
-  background-size: 60px 60px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-}
-
-/* ── Animated Glow Gradient ── */
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.3; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(1.08); }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 8s ease-in-out infinite;
-}
-
-/* ── Animated Underline ── */
-.underline-gold {
-  position: relative;
-}
-.underline-gold::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: #D4AF37;
-  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.underline-gold:hover::after {
-  width: 100%;
-}
-
-/* ── Container ── */
-.container {
-  max-width: 1280px;
-  margin-inline: auto;
-}
-
-/* ── Custom Cursor Styles ── */
-@media (pointer: fine) {
-  body {
-    cursor: default;
-  }
-}
-
-/* ── Keyframe Marquee ── */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 35s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-/* ── Framer Motion: reduce motion ── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -170,109 +90,3 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
-
-/* ── Custom utilities for TailwindCSS v4 ── */
-@utility gold {
-  color: #D4AF37;
-}
-
-@utility border-gold {
-  border-color: #D4AF37;
-}
-
-@utility bg-gold {
-  background-color: #D4AF37;
-}
-
-@utility text-gold {
-  color: #D4AF37;
-}
-
-@utility border-white\/8 {
-  border-color: rgba(255,255,255,0.08);
-}
-
-@utility border-white\/5 {
-  border-color: rgba(255,255,255,0.05);
-}
-
-@utility border-white\/10 {
-  border-color: rgba(255,255,255,0.10);
-}
-
-@utility border-white\/15 {
-  border-color: rgba(255,255,255,0.15);
-}
-
-@utility border-white\/20 {
-  border-color: rgba(255,255,255,0.20);
-}
-
-@utility border-gold\/20 {
-  border-color: rgba(212,175,55,0.20);
-}
-
-@utility border-gold\/30 {
-  border-color: rgba(212,175,55,0.30);
-}
-
-@utility border-gold\/40 {
-  border-color: rgba(212,175,55,0.40);
-}
-
-@utility border-gold\/50 {
-  border-color: rgba(212,175,55,0.50);
-}
-
-@utility border-gold\/60 {
-  border-color: rgba(212,175,55,0.60);
-}
-
-@utility text-gold\/40 {
-  color: rgba(212,175,55,0.40);
-}
-
-@utility text-gold\/50 {
-  color: rgba(212,175,55,0.50);
-}
-
-@utility text-gold\/60 {
-  color: rgba(212,175,55,0.60);
-}
-
-@utility text-gold\/70 {
-  color: rgba(212,175,55,0.70);
-}
-
-@utility bg-gold\/5 {
-  background-color: rgba(212,175,55,0.05);
-}
-
-@utility bg-gold\/10 {
-  background-color: rgba(212,175,55,0.10);
-}
-
-@utility bg-gold\/15 {
-  background-color: rgba(212,175,55,0.15);
-}
-
-@utility bg-gold\/20 {
-  background-color: rgba(212,175,55,0.20);
-}
-
-@utility bg-gold\/30 {
-  background-color: rgba(212,175,55,0.30);
-}
-
-@utility bg-gold\/40 {
-  background-color: rgba(212,175,55,0.40);
-}
-
-@utility bg-gold\/80 {
-  background-color: rgba(212,175,55,0.80);
-}
-
-@utility font-serif {
-  font-family: var(--font-playfair), 'Playfair Display', Georgia, serif;
-}
-

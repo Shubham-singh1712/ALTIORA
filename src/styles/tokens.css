@@ -1,0 +1,51 @@
+/* ==========================================================================
+   ALTIORA V2 — Central Design Tokens
+   Obsidian (#080808) · Gold (#C5A66A) · Ivory (#F1EEE8) · Graphite (#222222)
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --v2-obsidian: #080808;
+  --v2-obsidian-elevated: #101010;
+  --v2-graphite: #222222;
+  --v2-gold: #C5A66A;
+  --v2-gold-light: #DFC793;
+  --v2-gold-dark: #947842;
+  --v2-ivory: #F1EEE8;
+  --v2-ivory-muted: #B8B3A8;
+  --v2-ivory-subtle: #8A857C;
+
+  /* Borders */
+  --v2-border-hairline: rgba(241, 238, 232, 0.1);
+  --v2-border-strong: rgba(241, 238, 232, 0.2);
+  --v2-border-gold: rgba(197, 166, 106, 0.35);
+
+  /* Typography Families */
+  --v2-font-display: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --v2-font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --v2-font-editorial: var(--font-instrument-serif), 'Instrument Serif', Georgia, serif;
+
+  /* Fluid Type Scale */
+  --v2-text-hero: clamp(2.5rem, 6vw, 5.25rem);
+  --v2-text-h1: clamp(2.25rem, 4.8vw, 4.25rem);
+  --v2-text-h2: clamp(1.75rem, 3.4vw, 3rem);
+  --v2-text-h3: clamp(1.25rem, 2vw, 1.75rem);
+
+  /* Container Widths */
+  --v2-container-narrow: 768px;
+  --v2-container-content: 1080px;
+  --v2-container-default: 1280px;
+  --v2-container-wide: 1440px;
+
+  /* Section Spacing */
+  --v2-space-section-sm: clamp(3.75rem, 6.5vw, 5.5rem);
+  --v2-space-section-md: clamp(5rem, 9vw, 8rem);
+  --v2-space-section-lg: clamp(6.5rem, 12vw, 10.5rem);
+
+  /* Motion */
+  --v2-duration-fast: 280ms;
+  --v2-duration-base: 550ms;
+  --v2-duration-slow: 850ms;
+  --v2-ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --v2-ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,11 +1,13 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { agency } from '@/data/agency';
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
+      disallow: ['/api/'],
     },
-    sitemap: 'https://altiora.agency/sitemap.xml',
+    sitemap: `${agency.siteUrl}/sitemap.xml`,
   };
 }

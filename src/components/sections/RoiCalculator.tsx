@@ -1,189 +1,188 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Calculator, ArrowRight, DollarSign, Percent, TrendingUp, Sparkles } from 'lucide-react';
-import SectionHeader from '@/components/shared/SectionHeader';
+import Link from 'next/link';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import { SectionLabel } from '@/components/ui/SectionLabel';
+import { SectionHeading } from '@/components/ui/SectionHeading';
 
 export default function RoiCalculator() {
   const [rooms, setRooms] = useState<number>(25);
-  const [adr, setAdr] = useState<number>(6500); // Average Daily Rate in INR
-  const [occupancy, setOccupancy] = useState<number>(70); // % occupancy
-  const [otaShare, setOtaShare] = useState<number>(60); // % bookings through OTAs
-  const [otaCommission, setOtaCommission] = useState<number>(20); // % commission paid to OTAs
+  const [adr, setAdr] = useState<number>(6500);
+  const [occupancy, setOccupancy] = useState<number>(70);
+  const [otaShare, setOtaShare] = useState<number>(60);
+  const [otaCommission, setOtaCommission] = useState<number>(20);
 
-  // Calculations
   const totalAnnualRooms = rooms * 365 * (occupancy / 100);
   const otaRooms = totalAnnualRooms * (otaShare / 100);
   const annualOtaRevenue = otaRooms * adr;
   const annualCommissionPaid = annualOtaRevenue * (otaCommission / 100);
-  
-  // Altiora direct booking target: shift 50% of OTA bookings to direct
-  const directShiftRevenue = annualCommissionPaid * 0.5;
-  const monthlySavings = Math.round(directShiftRevenue / 12);
-  const annualSavings = Math.round(directShiftRevenue);
+
+  // Illustrative scenario: shifting 50% of OTA bookings to direct channels
+  const directShiftSavings = Math.round(annualCommissionPaid * 0.5);
+  const monthlySavings = Math.round(directShiftSavings / 12);
 
   return (
-    <section id="roi-calculator" className="py-28 lg:py-40 bg-[#080808] relative overflow-hidden">
-      {/* Glow Orbs */}
-      <div
-        className="absolute left-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-[0.04] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #D4AF37 0%, transparent 70%)' }}
-      />
+    <div id="roi-calculator" className="space-y-10">
+      <div className="max-w-2xl space-y-4">
+        <SectionLabel>Interactive Hospitality Estimator</SectionLabel>
+        <SectionHeading as="h2" size="md" editorialAccent="Commission Recovery.">
+          Estimate Your OTA
+        </SectionHeading>
+        <p className="text-sm leading-relaxed text-[#B8B3A8]">
+          Model how much annual commission flows to third-party OTAs and how shifting a portion of bookings to direct channels impacts retained revenue.
+        </p>
+      </div>
 
-      <div className="container mx-auto px-6 lg:px-12 relative z-10">
-        <SectionHeader
-          eyebrow="Interactive ROI Estimator"
-          heading={`Calculate Your OTA\nCommission Recovery.`}
-          subheading="See how much revenue your hotel or resort loses to 18-25% OTA commissions — and how quickly an Altiora direct booking flagship pays for itself."
-          align="center"
-          className="mb-16"
-        />
+      <div className="grid items-center gap-10 rounded-2xl border border-[#F1EEE8]/10 bg-[#101010] p-7 sm:p-10 lg:grid-cols-12">
+        <div className="space-y-6 lg:col-span-7">
+          <div>
+            <label
+              htmlFor="roi-rooms"
+              className="mb-2 block text-xs uppercase tracking-wider text-[#B8B3A8]"
+            >
+              Number of Keys / Rooms:{' '}
+              <span className="font-semibold text-[#C5A66A]">{rooms} Keys</span>
+            </label>
+            <input
+              id="roi-rooms"
+              type="range"
+              min={5}
+              max={150}
+              step={1}
+              value={rooms}
+              onChange={(e) => setRooms(Number(e.target.value))}
+              className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-[#F1EEE8]/15 accent-[#C5A66A]"
+            />
+          </div>
 
-        <div className="max-w-5xl mx-auto glass-card border border-white/10 rounded-2xl p-8 sm:p-12 grid lg:grid-cols-12 gap-12 items-center">
-          {/* Left Inputs (7 cols) */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Rooms Slider */}
+          <div>
+            <label
+              htmlFor="roi-adr"
+              className="mb-2 block text-xs uppercase tracking-wider text-[#B8B3A8]"
+            >
+              Average Room Rate (ADR):{' '}
+              <span className="font-semibold text-[#C5A66A]">
+                ₹{adr.toLocaleString('en-IN')}/night
+              </span>
+            </label>
+            <input
+              id="roi-adr"
+              type="range"
+              min={2500}
+              max={35000}
+              step={500}
+              value={adr}
+              onChange={(e) => setAdr(Number(e.target.value))}
+              className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-[#F1EEE8]/15 accent-[#C5A66A]"
+            />
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <div className="flex justify-between items-center mb-2">
-                <label className="text-xs uppercase tracking-wider text-white/70 font-medium">
-                  Number of Keys / Rooms: <span className="text-[#D4AF37] font-mono font-semibold">{rooms} Keys</span>
-                </label>
-              </div>
-              <input
-                type="range"
-                min={5}
-                max={150}
-                step={1}
-                value={rooms}
-                onChange={(e) => setRooms(Number(e.target.value))}
-                className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]"
-              />
-            </div>
-
-            {/* ADR Slider */}
-            <div>
-              <div className="flex justify-between items-center mb-2">
-                <label className="text-xs uppercase tracking-wider text-white/70 font-medium">
-                  Average Room Rate (ADR): <span className="text-[#D4AF37] font-mono font-semibold">₹{adr.toLocaleString('en-IN')}/night</span>
-                </label>
-              </div>
-              <input
-                type="range"
-                min={2500}
-                max={35000}
-                step={500}
-                value={adr}
-                onChange={(e) => setAdr(Number(e.target.value))}
-                className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]"
-              />
-            </div>
-
-            {/* Occupancy & OTA Share */}
-            <div className="grid sm:grid-cols-2 gap-6">
-              <div>
-                <label className="text-xs uppercase tracking-wider text-white/70 font-medium block mb-2">
-                  Avg Occupancy: <span className="text-[#D4AF37] font-mono font-semibold">{occupancy}%</span>
-                </label>
-                <input
-                  type="range"
-                  min={30}
-                  max={95}
-                  step={5}
-                  value={occupancy}
-                  onChange={(e) => setOccupancy(Number(e.target.value))}
-                  className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]"
-                />
-              </div>
-              <div>
-                <label className="text-xs uppercase tracking-wider text-white/70 font-medium block mb-2">
-                  OTA Booking Share: <span className="text-[#D4AF37] font-mono font-semibold">{otaShare}%</span>
-                </label>
-                <input
-                  type="range"
-                  min={20}
-                  max={90}
-                  step={5}
-                  value={otaShare}
-                  onChange={(e) => setOtaShare(Number(e.target.value))}
-                  className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]"
-                />
-              </div>
-            </div>
-
-            {/* OTA Commission Rate */}
-            <div>
-              <label className="text-xs uppercase tracking-wider text-white/70 font-medium block mb-2">
-                Current OTA Commission Fee: <span className="text-[#D4AF37] font-mono font-semibold">{otaCommission}%</span>
+              <label
+                htmlFor="roi-occupancy"
+                className="mb-2 block text-xs uppercase tracking-wider text-[#B8B3A8]"
+              >
+                Avg Occupancy:{' '}
+                <span className="font-semibold text-[#C5A66A]">{occupancy}%</span>
               </label>
-              <div className="grid grid-cols-4 gap-2">
-                {[15, 18, 20, 25].map((rate) => (
-                  <button
-                    key={rate}
-                    type="button"
-                    onClick={() => setOtaCommission(rate)}
-                    className={`py-2 rounded-lg text-xs font-mono border transition-all ${
-                      otaCommission === rate
-                        ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#D4AF37]'
-                        : 'border-white/10 bg-black/40 text-white/50 hover:border-white/30'
-                    }`}
-                  >
-                    {rate}% Fee
-                  </button>
-                ))}
-              </div>
+              <input
+                id="roi-occupancy"
+                type="range"
+                min={30}
+                max={95}
+                step={5}
+                value={occupancy}
+                onChange={(e) => setOccupancy(Number(e.target.value))}
+                className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-[#F1EEE8]/15 accent-[#C5A66A]"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="roi-ota-share"
+                className="mb-2 block text-xs uppercase tracking-wider text-[#B8B3A8]"
+              >
+                OTA Booking Share:{' '}
+                <span className="font-semibold text-[#C5A66A]">{otaShare}%</span>
+              </label>
+              <input
+                id="roi-ota-share"
+                type="range"
+                min={20}
+                max={90}
+                step={5}
+                value={otaShare}
+                onChange={(e) => setOtaShare(Number(e.target.value))}
+                className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-[#F1EEE8]/15 accent-[#C5A66A]"
+              />
             </div>
           </div>
 
-          {/* Right Calculation Display (5 cols) */}
-          <div className="lg:col-span-5 glass-card border border-[#D4AF37]/30 bg-[#D4AF37]/5 p-8 rounded-xl flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest text-[#D4AF37] font-semibold px-3 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20">
-                <Sparkles size={12} />
-                Projected Recovery
-              </div>
-
-              <div>
-                <span className="text-xs text-white/40 uppercase tracking-widest block mb-1">
-                  Estimated Annual OTA Loss
-                </span>
-                <div className="text-2xl font-mono text-rose-400 font-medium">
-                  ₹{Math.round(annualCommissionPaid).toLocaleString('en-IN')}
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-white/10">
-                <span className="text-xs text-white/60 uppercase tracking-widest block mb-1 font-semibold">
-                  Recoverable Annual Savings
-                </span>
-                <div className="text-4xl font-serif text-[#D4AF37] font-normal">
-                  ₹{annualSavings.toLocaleString('en-IN')}
-                </div>
-                <span className="text-[11px] text-white/40 block mt-1">
-                  (Assuming 50% shift to direct commission-free bookings)
-                </span>
-              </div>
-
-              <div className="p-3 rounded-lg bg-black/40 border border-white/5 text-xs text-white/70">
-                <span className="text-[#D4AF37] font-semibold block mb-0.5">Altiora Payback Time</span>
-                Our ₹28,999 Hotel Website Package pays for itself in approx{' '}
-                <span className="text-white font-mono font-semibold">
-                  {Math.max(1, Math.round((28999 / monthlySavings) * 10) / 10)} months
-                </span>
-                .
-              </div>
+          <div>
+            <span className="mb-2 block text-xs uppercase tracking-wider text-[#B8B3A8]">
+              Typical OTA Commission Fee:{' '}
+              <span className="font-semibold text-[#C5A66A]">{otaCommission}%</span>
+            </span>
+            <div className="grid grid-cols-4 gap-2">
+              {[15, 18, 20, 25].map((rate) => (
+                <button
+                  key={rate}
+                  type="button"
+                  aria-pressed={otaCommission === rate}
+                  onClick={() => setOtaCommission(rate)}
+                  className={`rounded-lg border py-2 text-xs transition-colors ${
+                    otaCommission === rate
+                      ? 'border-[#C5A66A] bg-[#C5A66A]/15 text-[#F1EEE8]'
+                      : 'border-[#F1EEE8]/10 bg-[#080808] text-[#B8B3A8] hover:border-[#F1EEE8]/30'
+                  }`}
+                >
+                  {rate}%
+                </button>
+              ))}
             </div>
-
-            <a
-              href="#contact"
-              className="w-full py-3.5 rounded-full bg-[#D4AF37] text-black font-semibold text-xs uppercase tracking-widest hover:bg-[#F5E17A] transition-all flex items-center justify-center gap-2 shadow-xl"
-            >
-              <span>Get Your Website</span>
-              <ArrowRight size={14} />
-            </a>
           </div>
         </div>
+
+        <div className="flex flex-col justify-between space-y-6 rounded-xl border border-[#C5A66A]/30 bg-[#080808] p-7 lg:col-span-5">
+          <div className="space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A66A]/30 bg-[#C5A66A]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#C5A66A]">
+              <Sparkles size={12} aria-hidden="true" />
+              Illustrative Projection
+            </div>
+
+            <div>
+              <span className="mb-1 block text-xs uppercase tracking-widest text-[#8A857C]">
+                Estimated Annual OTA Commission Outflow
+              </span>
+              <div className="text-2xl font-medium text-[#F1EEE8]">
+                ₹{Math.round(annualCommissionPaid).toLocaleString('en-IN')}
+              </div>
+            </div>
+
+            <div className="border-t border-[#F1EEE8]/10 pt-4">
+              <span className="mb-1 block text-xs font-semibold uppercase tracking-widest text-[#B8B3A8]">
+                Illustrative Annual Retention (50% Direct Shift)
+              </span>
+              <div className="font-[family-name:var(--v2-font-editorial)] text-4xl text-[#C5A66A]">
+                ₹{directShiftSavings.toLocaleString('en-IN')}
+              </div>
+              <span className="mt-1 block text-[11px] text-[#8A857C]">
+                Approx. ₹{monthlySavings.toLocaleString('en-IN')} / month retained commission
+              </span>
+            </div>
+          </div>
+
+          <Link
+            href="/contact"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#C5A66A] py-3.5 text-xs font-semibold uppercase tracking-widest text-[#080808] transition-colors hover:bg-[#DFC793]"
+          >
+            <span>Request Custom Scoping</span>
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }
